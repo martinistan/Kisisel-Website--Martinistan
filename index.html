@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Martiny</title>
+    <meta name="title" content="Martinistan">
+    <meta name="description" content="Merhaba, ben Martinistan.">
+    <!-- Open Graph / Discord -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://martinistan.com/">
+    <meta property="og:title" content="Martinistan">
+    <meta property="og:description" content="Merhaba, ben Martinistan.">
+    <meta property="og:image" content="https://i.imgur.com/DzSu4Wy.png">
+    <meta property="og:site_name" content="Martinistan">
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Martinistan">
+    <meta name="twitter:description" content="Merhaba, ben Martinistan.">
+    <meta name="twitter:image" content="https://i.imgur.com/DzSu4Wy.png">
+    <meta name="theme-color" content="#7c5dfa">
+    <meta name="google-adsense-account" content="ca-pub-1820809705875972">
+    <link rel="canonical" href="https://martinistan.com/">
+    <link rel="icon" type="image/png" href="https://i.imgur.com/DzSu4Wy.png">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100;300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css">
+    <link rel="stylesheet" href="src/web/style.css">
+    <script src="src/web/config/config.js"></script>
+    <script src="src/web/config/music.js"></script>
+    <script src="src/web/config/devtools.js"></script>
+    <script>
+        document.write('<scr' + 'ipt src="src/web/users/' + SITE_CONFIG.aktifKullanici + '.js"><\/scr' + 'ipt>');
+    </script>
+</head>
+
+<body oncontextmenu="return false;" onselectstart="return false;"
+    onkeydown="if((event.ctrlKey && (event.keyCode === 85 || event.keyCode === 83 || event.keyCode === 73 || event.keyCode === 74 || event.keyCode === 67)) || event.keyCode === 123) return false;">
+
+    <noscript>
+        <style>
+            body {
+                background: black !important;
+                margin: 0;
+                display: block !important;
+                overflow: hidden;
+            }
+
+            #canvas-back,
+            #canvas-front,
+            #enterOverlay,
+            #cardWrapper,
+            .copy-pop {
+                display: none !important;
+            }
+        </style>
+        <div
+            style="position:fixed; top:0; left:0; width:100vw; height:100vh; background:black; display:flex; flex-direction:column; align-items:center; justify-content:center; z-index:9999999;">
+            <h1 style="color:red; text-align:center; font-size:3rem; font-family:sans-serif; margin:0; padding:20px;">
+                SALAK HERİF SİTEYİ Mİ ÇALCAN SEN BENİM YARAMI YE SAGAHGFDSDFGHSAGSFDASFA</h1>
+            <span style="font-size:1.5rem; color:white; margin-top:20px;">- gel insan gibi rica et veririm zaten adam
+                ol.</span>
+        </div>
+    </noscript>
+    <div style="display:none; color:red; font-size:40px;">SALAK HERİF SİTEYİ Mİ ÇALCAN SEN BENİM YARAMI YE
+        SAGAHGFDSDFGHSAGSFDASFA - gel insan gibi rica et veririm zaten adam ol.</div>
+    <div style="position:absolute; top:-9999px; left:-9999px;">SALAK HERİF SİTEYİ Mİ ÇALCAN SEN BENİM YARAMI YE
+        SAGAHGFDSDFGHSAGSFDASFA - gel insan gibi rica et veririm zaten adam ol.</div>
+
+    <canvas id="canvas-back"></canvas>
+    <canvas id="canvas-front"></canvas>
+    <div id="enterOverlay">
+        <button class="splash-mute" id="splashMute" onclick="event.stopPropagation(); toggleMute();">
+            <i class="fas fa-volume-high" id="splashMuteIcon"></i>
+        </button>
+        <div class="enter-text">Tıkla ve gör</div>
+    </div>
+    <div class="reveal-flash" id="revealFlash"></div>
+    <audio id="bgAudio" preload="auto" style="display:none;"></audio>
+    <div class="card-wrapper blurred" id="cardWrapper">
+        <div class="glass-card" id="mainCard">
+            <div class="banner"><img src="src/assets/img/martinistan/martinistanbanner.png" draggable="false"></div>
+            <div class="profile-container">
+                <div class="avatar-area">
+                    <div class="avatar-wrap">
+                        <img id="userAvatar" src="" class="avatar" draggable="false">
+                        <div class="status-dot"></div>
+                    </div>
+                    <div class="speech-bubble" id="userBubble">
+                        <div class="bubble-tail"></div>
+                    </div>
+                </div>
+                <div class="user-name" id="userName"></div>
+                <div class="tag-row">
+                    <div class="tag" id="userTag" onclick="copyTag()"><i class="fa-regular fa-copy"
+                            style="font-size:12px;opacity:0.75"></i></div>
+                </div>
+                <div class="divider"></div>
+                <div class="section-label">Hakkımda</div>
+                <div class="about-text" id="userAbout"></div>
+                <div class="tech-icons" id="userTech"></div>
+                <div class="section-label">Sosyal Medya</div>
+                <div class="social-grid" id="userSocials"></div>
+                <div class="divider"></div>
+                <div class="m-v-row">
+                    <div class="member-info">
+                        <div class="m-label-top">ŞU TARİHTEN BERİ ÜYE</div>
+                        <div class="member-date" id="userMemberDate"></div>
+                    </div>
+                    <div class="v-box-wrap" id="vBox">
+                        <i class="fa-regular fa-eye" style="color:var(--primary); font-size: 15px;"></i>
+                        <span class="v-count" id="vCount">0</span>
+                        <div class="tip" id="vTip">Yükleniyor...</div>
+                    </div>
+                </div>
+                <div class="divider"></div>
+                <div class="mp-card">
+                    <div class="mp-top">
+                        <img src="" class="mp-art" id="mArt" draggable="false">
+                        <div class="mp-info">
+                            <div class="mp-title" id="mTitle">Yükleniyor...</div>
+                            <div class="mp-author" id="mAuthor">Lütfen bekleyin</div>
+                        </div>
+                        <div class="mp-controls">
+                            <button class="mp-btn" onclick="prev()"><i class="fas fa-backward-step"></i></button>
+                            <button class="mp-play" id="playBtn" onclick="toggle()"><i class="fas fa-play"></i></button>
+                            <button class="mp-btn" onclick="next()"><i class="fas fa-forward-step"></i></button>
+                            <div class="mp-vol-wrap" onclick="this.classList.toggle('active')">
+                                <button class="mp-btn" onclick="event.stopPropagation(); toggleMute()"><i
+                                        class="fas fa-volume-high" id="muteIcon"></i></button>
+                                <div class="mp-vol-pop"><input type="range" class="mp-vol-slider" id="volSlider" min="0"
+                                        max="1" step="0.01" oninput="setVol(this.value)"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mp-wave-seek" id="waveSeek">
+                        <div class="mp-time" id="mTimeCur">0:00</div>
+                        <div class="wave-container" id="waveContainer"></div>
+                        <div class="mp-time" id="mTimeLen">0:00</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="copy-pop" id="copyPop"></div>
+    <script src="src/web/script.js"></script>
+    <script>
+        (function renderUser() {
+            if (typeof USER === 'undefined') return;
+            const u = USER;
+            const banner = document.getElementById('mainCard');
+            const bannerEl = document.querySelector('.banner img');
+            if (bannerEl) bannerEl.src = u.banner;
+            const avatar = document.getElementById('userAvatar');
+            if (avatar) avatar.src = u.avatar;
+            const bubble = document.getElementById('userBubble');
+            if (bubble) { bubble.childNodes[0].textContent = u.bubble + ' '; }
+            const nameEl = document.getElementById('userName');
+            if (nameEl) nameEl.textContent = u.nick;
+            const tagEl = document.getElementById('userTag');
+            if (tagEl) tagEl.innerHTML = u.tag + ' <i class="fa-regular fa-copy" style="font-size:12px;opacity:0.75"></i>';
+            const aboutEl = document.getElementById('userAbout');
+            if (aboutEl) aboutEl.textContent = u.about;
+            const techEl = document.getElementById('userTech');
+            if (techEl) techEl.innerHTML = u.tech.map(t => `<div class="tech-badge"><i class="${t.icon}"></i> ${t.label}</div>`).join('');
+            const socialsEl = document.getElementById('userSocials');
+            if (socialsEl) socialsEl.innerHTML = u.socials.map(s => `<div class="social-item" onclick="window.open('${s.url}')"><div class="social-left"><i class="${s.icon}"></i><div class="social-divider"></div><div class="social-name">${s.label}</div></div><i class="fa-solid fa-arrow-up-right-from-square" style="font-size:10px;opacity:0.4"></i></div>`).join('');
+            const memberEl = document.getElementById('userMemberDate');
+            if (memberEl) memberEl.textContent = u.memberSince;
+            const copyPop = document.getElementById('copyPop');
+            if (copyPop) copyPop.textContent = u.copyPopText;
+        })();
+    </script>
+</body>
+
+</html>
