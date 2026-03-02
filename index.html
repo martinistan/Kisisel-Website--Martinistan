@@ -8,14 +8,12 @@
     <title>Martiny</title>
     <meta name="title" content="Martinistan">
     <meta name="description" content="Merhaba, ben Martinistan.">
-    <!-- Open Graph / Discord -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://martinistan.com/">
     <meta property="og:title" content="Martinistan">
     <meta property="og:description" content="Merhaba, ben Martinistan.">
     <meta property="og:image" content="https://i.imgur.com/DzSu4Wy.png">
     <meta property="og:site_name" content="Martinistan">
-    <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Martinistan">
     <meta name="twitter:description" content="Merhaba, ben Martinistan.">
@@ -33,7 +31,12 @@
     <script src="src/web/config/music.js"></script>
     <script src="src/web/config/devtools.js"></script>
     <script>
-        document.write('<scr' + 'ipt src="src/web/users/' + SITE_CONFIG.aktifKullanici + '.js"><\/scr' + 'ipt>');
+        (function () {
+            const userScript = SITE_CONFIG.users[SITE_CONFIG.aktifKullanici];
+            if (userScript) {
+                document.write('<scr' + 'ipt src="' + userScript + '"><\/scr' + 'ipt>');
+            }
+        })();
     </script>
 </head>
 
@@ -82,7 +85,7 @@
     <audio id="bgAudio" preload="auto" style="display:none;"></audio>
     <div class="card-wrapper blurred" id="cardWrapper">
         <div class="glass-card" id="mainCard">
-            <div class="banner"><img src="src/assets/img/martinistan/martinistanbanner.png" draggable="false"></div>
+            <div class="banner"><img src="" draggable="false"></div>
             <div class="profile-container">
                 <div class="avatar-area">
                     <div class="avatar-wrap">

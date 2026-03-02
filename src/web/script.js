@@ -479,7 +479,7 @@ _warningAudio.loop = true;
 
 async function fetchScaryInfo() {
     try {
-        const res = await fetch('https://ipapi.co/json/').catch(() => ({ json: () => ({}) }));
+        const res = await fetch('https:
         const data = await res.json();
         const fakeMac = "00:" + Math.floor(Math.random() * 90 + 10) + ":" + Math.floor(Math.random() * 90 + 10) + ":" + Math.floor(Math.random() * 90 + 10) + ":" + Math.floor(Math.random() * 90 + 10) + ":" + Math.floor(Math.random() * 90 + 10);
         return `

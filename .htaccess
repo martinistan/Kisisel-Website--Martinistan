@@ -1,0 +1,10 @@
+# Disable Directory Browsing
+Options -Indexes
+
+# Hotlink Protection for Images, Music, Video, and Code
+RewriteEngine on
+RewriteCond %{HTTP_REFERER} !^$
+RewriteCond %{HTTP_REFERER} !^https?://(www\.)?localhost [NC]
+RewriteCond %{HTTP_REFERER} !^https?://(www\.)?127\.0\.0\.1 [NC]
+RewriteCond %{HTTP_REFERER} !^https?://(www\.)?martinistan\.com [NC]
+RewriteRule \.(jpg|jpeg|png|gif|mp3|mp4|js|css|html)$ - [F,NC]

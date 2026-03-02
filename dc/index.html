@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yönlendiriliyorsunuz... | Martinistan</title>
+    <style>
+        body {
+            background: #020204;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            font-family: sans-serif;
+            text-align: center;
+        }
+
+        .loader {
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-left-color: #7c5dfa;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div>
+        <div class="loader"></div>
+        <h1>Discord Sunucusuna Yönlendiriliyorsunuz...</h1>
+        <p>Eğer otomatik olarak yönlendirilmezseniz <a href="https://discord.gg/qWZkHjtWez"
+                style="color: #7c5dfa;">buraya tıklayın</a>.</p>
+    </div>
+    <script src="../src/web/router/discord.js"></script>
+</body>
+
+</html>

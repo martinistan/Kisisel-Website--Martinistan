@@ -1,11 +1,13 @@
 const SITE_CDN = 'https://cdn.martinistan.com/';
 
+const users = {
+    martiny: "src/web/users/martiny.js"
+};
+
 const SITE_CONFIG = {
-
     cdn: SITE_CDN,
-
     aktifKullanici: 'martiny',
-
+    users: users,
     genel: {
         muzikConfigDosyasi: SITE_CDN + 'web/config/music.js',
         kullanicıDosyasi: SITE_CDN + 'web/config/user.js',
@@ -14,7 +16,6 @@ const SITE_CONFIG = {
         videoKlasoru: SITE_CDN + 'assets/video/',
         gorselKlasoru: SITE_CDN + 'assets/img/martinistan/'
     },
-
     f12Ekrani: {
         aktif: true,
         videoAktif: true,
@@ -43,18 +44,15 @@ const SITE_CONFIG = {
         trapMesaji: 'SALAK HERİF SİTEYİ Mİ ÇALCAN SEN BENİM YARAMI YE SAGAHGFDSDFGHSAGSFDASFA',
         trapAltMesaji: '- gel insan gibi rica et veririm zaten adam ol.'
     },
-
     koruma: {
         boyutEsigi: 160,
         izinliHostlar: ['localhost', '127.0.0.1', '', 'martinistan.com']
     },
-
     muzikOynatici: {
         varsayilanSes: 0.5,
         otomatikBaslat: true,
         barSayisi: 100
     },
-
     sayac: {
         baslangicDegeri: 61258,
         gunlukArtis: { min: 30, max: 100 }
